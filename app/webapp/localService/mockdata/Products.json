@@ -1,0 +1,23 @@
+[
+  {
+    "ProductID": "P-100",
+    "Name": "Mechanical Keyboard",
+    "Category": "Hardware",
+    "Price": "129.00",
+    "Stock": 24
+  },
+  {
+    "ProductID": "P-101",
+    "Name": "USB-C Hub",
+    "Category": "Accessories",
+    "Price": "49.50",
+    "Stock": 60
+  },
+  {
+    "ProductID": "P-102",
+    "Name": "Monitor Arm",
+    "Category": "Workspace",
+    "Price": "89.99",
+    "Stock": 12
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "app5.webapp",
+    "type": "application"
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "app5.webapp.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "app"
+    },
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    }
+  }
+}

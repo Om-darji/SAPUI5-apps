@@ -1,0 +1,37 @@
+<mvc:View
+  controllerName="app5.webapp.controller.App"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  displayBlock="true">
+  <App id="app">
+    <pages>
+      <Page title="Customer Orders">
+        <content>
+          <!-- Use aggregation binding (items="{/orders}") with the correct collection path to populate a List control -->
+          <List
+            id="ordersList"
+            headerText="Recent Orders"
+            items="{/orders}">
+            <items>
+              <!-- Display order attributes such as order ID and status in each list item -->
+              <ObjectListItem
+                title="Order {orderId}"
+                number="{total}"
+                numberUnit="{currency}"
+                intro="Customer: {customer}">
+                <firstStatus>
+                  <ObjectStatus
+                    text="{status}"
+                    state="{statusState}"/>
+                </firstStatus>
+                <attributes>
+                  <ObjectAttribute title="Order Date" text="{orderDate}"/>
+                </attributes>
+              </ObjectListItem>
+            </items>
+          </List>
+        </content>
+      </Page>
+    </pages>
+  </App>
+</mvc:View>

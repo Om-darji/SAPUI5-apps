@@ -1,0 +1,43 @@
+<mvc:View
+  controllerName="app6.webapp.controller.App"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  displayBlock="true">
+  <App id="app">
+    <pages>
+      <Page title="Financial Account Settings (Two-Way Binding)">
+        <content>
+          <VBox class="sapUiMediumMargin">
+            <!-- Input field bound to a model property using correct binding path syntax -->
+            <Label text="Account Holder Name" labelFor="accountHolderInput"/>
+            <Input
+              id="accountHolderInput"
+              value="{/account/holderName}"
+              valueLiveUpdate="true"
+              width="300px"
+              class="sapUiSmallMarginBottom"/>
+
+            <Label text="Transfer Limit (USD)" labelFor="transferLimitInput"/>
+            <Input
+              id="transferLimitInput"
+              value="{/account/transferLimit}"
+              valueLiveUpdate="true"
+              type="Number"
+              width="300px"
+              class="sapUiSmallMarginBottom"/>
+
+            <!-- Verify that the UI reflects the updated value from the model automatically -->
+            <Panel headerText="Live Model Preview" class="sapUiSmallMarginTop">
+              <content>
+                <VBox class="sapUiSmallMargin">
+                  <Text text="Account Holder (from model): {/account/holderName}"/>
+                  <Text text="Transfer Limit (from model): ${/account/transferLimit} USD"/>
+                </VBox>
+              </content>
+            </Panel>
+          </VBox>
+        </content>
+      </Page>
+    </pages>
+  </App>
+</mvc:View>

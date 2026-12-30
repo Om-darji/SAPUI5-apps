@@ -1,0 +1,39 @@
+<mvc:View
+  controllerName="app4.webapp.controller.App"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  displayBlock="true">
+  <App id="app">
+    <pages>
+      <Page title="Product Information">
+        <content>
+          <VBox class="sapUiMediumMargin">
+            <!-- Property binding using correct path syntax (/product/...) to display product attributes -->
+            <ObjectHeader
+              title="{/product/name}"
+              number="{/product/price}"
+              numberUnit="{/product/currency}">
+              <statuses>
+                <ObjectStatus
+                  text="{/product/availability}"
+                  state="{= ${/product/inStock} ? 'Success' : 'Error'}"/>
+              </statuses>
+              <attributes>
+                <ObjectAttribute title="Product ID" text="{/product/id}"/>
+                <ObjectAttribute title="Category" text="{/product/category}"/>
+                <ObjectAttribute title="Description" text="{/product/description}"/>
+              </attributes>
+            </ObjectHeader>
+
+            <!-- Button to update model data and validate automatic UI refresh -->
+            <Button
+              text="Apply 10% Discount"
+              type="Emphasized"
+              press=".onApplyDiscount"
+              class="sapUiSmallMarginTop"/>
+          </VBox>
+        </content>
+      </Page>
+    </pages>
+  </App>
+</mvc:View>

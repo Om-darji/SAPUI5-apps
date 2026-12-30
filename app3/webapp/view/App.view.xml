@@ -1,0 +1,37 @@
+<mvc:View
+  controllerName="app3.webapp.controller.App"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  displayBlock="true">
+  <App id="app">
+    <pages>
+      <Page title="Transaction Approval">
+        <content>
+          <VBox class="sapUiMediumMargin">
+            <ObjectHeader
+              title="Transaction {/transactionId}"
+              number="{/amount}"
+              numberUnit="{/currency}">
+              <statuses>
+                <ObjectStatus
+                  text="{/status}"
+                  state="{/statusState}"/>
+              </statuses>
+              <attributes>
+                <ObjectAttribute title="Beneficiary" text="{/beneficiary}"/>
+                <ObjectAttribute title="Requested By" text="{/requestedBy}"/>
+              </attributes>
+            </ObjectHeader>
+            <Button
+              id="approveButton"
+              text="Approve Transaction"
+              type="Accept"
+              press=".onApproveTransaction"
+              enabled="{= ${/status} !== 'Approved'}"
+              class="sapUiSmallMarginTop"/>
+          </VBox>
+        </content>
+      </Page>
+    </pages>
+  </App>
+</mvc:View>

@@ -1,0 +1,39 @@
+<mvc:View
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  displayBlock="true">
+  <App id="app">
+    <pages>
+      <Page title="Products (MockServer)">
+    <content>
+      <Table items="{/Products}">
+        <columns>
+          <Column>
+            <Text text="Name"/>
+          </Column>
+          <Column>
+            <Text text="Category"/>
+          </Column>
+          <Column hAlign="End">
+            <Text text="Price"/>
+          </Column>
+          <Column hAlign="End">
+            <Text text="Stock"/>
+          </Column>
+        </columns>
+        <items>
+          <ColumnListItem>
+            <cells>
+              <Text text="{Name}"/>
+              <Text text="{Category}"/>
+              <Text text="{Price}"/>
+              <Text text="{Stock}"/>
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </content>
+      </Page>
+    </pages>
+  </App>
+</mvc:View>

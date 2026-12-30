@@ -1,0 +1,51 @@
+<mvc:View
+  controllerName="app2.webapp.controller.App"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  displayBlock="true">
+  <App id="app">
+    <pages>
+      <Page title="Product Information">
+        <content>
+          <Table id="productTable" items="{product>/products}">
+            <headerToolbar>
+              <OverflowToolbar>
+                <Title text="Products" level="H2"/>
+                <ToolbarSpacer/>
+                <Text id="renderStatusText" text=""/>
+              </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+              <Column>
+                <Text text="Product ID"/>
+              </Column>
+              <Column>
+                <Text text="Name"/>
+              </Column>
+              <Column>
+                <Text text="Category"/>
+              </Column>
+              <Column hAlign="End">
+                <Text text="Price"/>
+              </Column>
+              <Column hAlign="End">
+                <Text text="Stock"/>
+              </Column>
+            </columns>
+            <items>
+              <ColumnListItem>
+                <cells>
+                  <Text text="{product>productId}"/>
+                  <Text text="{product>name}"/>
+                  <Text text="{product>category}"/>
+                  <Text text="{product>price}"/>
+                  <Text text="{product>stock}"/>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </content>
+      </Page>
+    </pages>
+  </App>
+</mvc:View>
